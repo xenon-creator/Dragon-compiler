@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-cyber-black text-cyber-terminal font-mono antialiased;
+    font-feature-settings: "liga" 1;
+  }
+  
+  ::selection {
+    @apply bg-cyber-terminal/30 text-cyber-terminal;
+  }
+  
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-dark;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-terminal/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyber-terminal/50;
+  }
+}
+
+@layer components {
+  .cyber-border {
+    @apply border border-cyber-terminal/30 bg-cyber-dark;
+  }
+  
+  .cyber-border-glow {
+    @apply border border-cyber-terminal/50 shadow-[0_0_10px_rgba(0,255,136,0.3)];
+  }
+  
+  .terminal-cursor {
+    @apply inline-block w-2.5 h-5 bg-cyber-terminal animate-blink;
+  }
+  
+  .scanline-overlay {
+    @apply pointer-events-none fixed inset-0 z-50;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  
+  .btn-cyber {
+    @apply px-6 py-3 bg-transparent border border-cyber-terminal/50 text-cyber-terminal 
+           hover:bg-cyber-terminal/10 hover:shadow-[0_0_20px_rgba(0,255,136,0.3)]
+           transition-all duration-300 uppercase tracking-wider;
+  }
+  
+  .input-cyber {
+    @apply bg-cyber-dark border border-cyber-terminal/30 text-cyber-terminal px-4 py-2
+           focus:outline-none focus:border-cyber-terminal/70 focus:shadow-[0_0_10px_rgba(0,255,136,0.2)]
+           placeholder:text-cyber-terminal/30;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyber-terminal to-cyber-accent bg-clip-text text-transparent;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-typewriter {
+    animation: typing 3s steps(40, end);
+  }
+  
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+}
